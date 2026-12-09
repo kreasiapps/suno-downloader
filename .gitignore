@@ -6,6 +6,9 @@ __pycache__/
 # Hasil unduhan & riwayat lokal — jangan pernah ter-commit
 downloads/
 data/
+dist/
+build/
+ffmpeg-bin/
 
 .env
 *.log

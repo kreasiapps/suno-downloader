@@ -5,14 +5,36 @@ import json
 import re
 import shutil
 import subprocess
+import sys
+from pathlib import Path
 
 FORMATS = ("mp3", "m4a", "wav")
 
 
+def _find_tool(name):
+    """Cari binary ffmpeg/ffprobe: bawaan bundle PyInstaller dulu, lalu PATH."""
+    exe_names = [name]
+    if sys.platform.startswith("win"):
+        exe_names.append(name + ".exe")
+    roots = []
+    if getattr(sys, "frozen", False):
+        roots.append(Path(sys.executable).resolve().parent)
+        meipass = getattr(sys, "_MEIPASS", None)
+        if meipass:
+            roots.append(Path(meipass))
+    roots.append(Path(__file__).resolve().parent)
+    for root in roots:
+        for exe in exe_names:
+            for candidate in (root / exe, root / "ffmpeg-bin" / exe):
+                if candidate.is_file():
+                    return str(candidate)
+    return shutil.which(name)
+
+
 def tools_available():
     return {
-        "ffmpeg": shutil.which("ffmpeg") is not None,
-        "ffprobe": shutil.which("ffprobe") is not None,
+        "ffmpeg": _find_tool("ffmpeg") is not None,
+        "ffprobe": _find_tool("ffprobe") is not None,
     }
 
 
@@ -23,12 +45,13 @@ def probe_audio(path):
     """
     result = {"ok": False, "duration": None, "codec": None,
               "sample_rate": None, "channels": None}
-    if not shutil.which("ffprobe"):
+    ffprobe = _find_tool("ffprobe")
+    if not ffprobe:
         return result
     try:
         proc = subprocess.run(
             [
-                "ffprobe", "-v", "quiet", "-print_format", "json",
+                ffprobe, "-v", "quiet", "-print_format", "json",
                 "-show_format", "-show_streams", str(path),
             ],
             capture_output=True, text=True, timeout=30,
@@ -88,7 +111,7 @@ def convert(src_path, dst_path, fmt, meta=None, cover_path=None):
     meta = meta or {}
     has_cover = bool(cover_path) and fmt in ("mp3", "m4a")
 
-    cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(src_path)]
+    cmd = [_find_tool("ffmpeg") or "ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(src_path)]
     if has_cover:
         cmd += ["-i", str(cover_path)]
     cmd += ["-map", "0:a"]

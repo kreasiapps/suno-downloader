@@ -1,0 +1,98 @@
+name: Build aplikasi native
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            artifact: suno-downloader-linux-x64
+            binary: suno-downloader
+          - os: windows-latest
+            artifact: suno-downloader-windows-x64
+            binary: suno-downloader.exe
+          - os: macos-latest
+            artifact: suno-downloader-macos-arm64
+            binary: suno-downloader
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Unduh ffmpeg statis (Linux)
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          mkdir -p ffmpeg-bin
+          curl -L -o /tmp/ffmpeg.tar.xz https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz
+          tar -xJf /tmp/ffmpeg.tar.xz -C ffmpeg-bin --strip-components=1 --wildcards '*/ffmpeg' '*/ffprobe'
+          chmod +x ffmpeg-bin/*
+
+      - name: Unduh ffmpeg statis (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force ffmpeg-bin | Out-Null
+          curl.exe -L -o ffmpeg.zip https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip
+          Expand-Archive ffmpeg.zip -DestinationPath ffmpeg-extract
+          $bin = Get-ChildItem -Recurse ffmpeg-extract -Filter ffmpeg.exe | Select-Object -First 1 -ExpandProperty DirectoryName
+          Copy-Item "$bin/ffmpeg.exe" ffmpeg-bin/
+          Copy-Item "$bin/ffprobe.exe" ffmpeg-bin/
+
+      - name: Unduh ffmpeg statis (macOS)
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          mkdir -p ffmpeg-bin
+          curl -L -o /tmp/ffmpeg.zip https://evermeet.cx/ffmpeg/getrelease/zip
+          curl -L -o /tmp/ffprobe.zip https://evermeet.cx/ffprobe/getrelease/zip
+          unzip -o /tmp/ffmpeg.zip -d /tmp/ffconv && cp /tmp/ffconv/ffmpeg ffmpeg-bin/
+          unzip -o /tmp/ffprobe.zip -d /tmp/ffconv && cp /tmp/ffconv/ffprobe ffmpeg-bin/
+          chmod +x ffmpeg-bin/*
+
+      - name: Install PyInstaller
+        run: pip install pyinstaller
+
+      - name: Build executable
+        shell: bash
+        run: pyinstaller suno-downloader.spec --noconfirm
+
+      - name: Uji binary sebentar (Linux/macOS)
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          PORT=8766 HOST=127.0.0.1 ./dist/${{ matrix.binary }} &
+          sleep 5
+          curl -fs http://127.0.0.1:8766/api/health
+          pkill -f suno-downloader || true
+
+      - name: Zip hasil build
+        shell: bash
+        run: |
+          cd dist
+          zip -r ../${{ matrix.artifact }}.zip ${{ matrix.binary }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: ${{ matrix.artifact }}.zip
+
+      - name: Buat/update Release pada tag
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release create "${{ github.ref_name }}" "${{ matrix.artifact }}.zip" --title "${{ github.ref_name }}" --generate-notes --verify-tag || gh release upload "${{ github.ref_name }}" "${{ matrix.artifact }}.zip" --clobber

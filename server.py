@@ -30,10 +30,33 @@ import store as store_mod
 import suno
 
 ROOT = Path(__file__).resolve().parent
+
+
+def _writable_base():
+    """Folder data yang bisa ditulis secara persisten.
+
+    Mode biasa: folder proyek. Mode binary PyInstaller (.frozen): folder
+    bundle bersifat sementara, jadi data disimpan di folder aplikasi
+    per-user (Linux: ~/.local/share/sunodownloader, macOS:
+    ~/Library/Application Support/SunoDownloader, Windows:
+    %LOCALAPPDATA%/SunoDownloader).
+    """
+    if not getattr(sys, "frozen", False):
+        return ROOT
+    if sys.platform == "darwin":
+        return Path.home() / "Library" / "Application Support" / "SunoDownloader"
+    if sys.platform.startswith("win"):
+        base = os.environ.get("LOCALAPPDATA") or str(Path.home() / "AppData" / "Local")
+        return Path(base) / "SunoDownloader"
+    xdg = os.environ.get("XDG_DATA_HOME") or str(Path.home() / ".local" / "share")
+    return Path(xdg) / "sunodownloader"
+
+
+WRITABLE_BASE = _writable_base()
 STATIC_DIR = ROOT / "static"
-DOWNLOADS_DIR = ROOT / "downloads"
+DOWNLOADS_DIR = WRITABLE_BASE / "downloads"
 TMP_DIR = DOWNLOADS_DIR / ".tmp"
-DB_PATH = ROOT / "data" / "history.db"
+DB_PATH = WRITABLE_BASE / "data" / "history.db"
 
 HOST = os.environ.get("HOST", "127.0.0.1")
 PORT = int(os.environ.get("PORT", "8765"))

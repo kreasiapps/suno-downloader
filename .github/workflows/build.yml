@@ -83,7 +83,7 @@ jobs:
         shell: bash
         run: |
           cd dist
-          zip -r ../${{ matrix.artifact }}.zip ${{ matrix.binary }}
+          python -m zipfile -c "../${{ matrix.artifact }}.zip" "${{ matrix.binary }}"
 
       - uses: actions/upload-artifact@v4
         with:

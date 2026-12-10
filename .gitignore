@@ -9,6 +9,8 @@ data/
 dist/
 build/
 ffmpeg-bin/
+*.AppImage
+*.deb
 
 .env
 *.log

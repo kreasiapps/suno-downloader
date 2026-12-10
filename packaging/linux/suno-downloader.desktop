@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Suno Downloader
+GenericName=Music Downloader
+Comment=Unduh lagu Suno dalam format MP3, M4A, dan WAV
+Exec=suno-downloader %U
+Icon=suno-downloader
+Terminal=true
+Categories=Audio;Network;
+Keywords=suno;music;downloader;mp3;m4a;wav;
+StartupNotify=true

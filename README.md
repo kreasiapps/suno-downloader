@@ -145,3 +145,18 @@ Buka `http://localhost:8765`. Catatan: deteksi cookie otomatis dari browser **ti
 dalam container** (tidak ada profil browser desktop) — gunakan mode tempel cookie manual.
 Jangan expose port ini ke publik tanpa perlindungan tambahan (mis. reverse proxy dengan auth),
 karena siapa pun yang bisa mengaksesnya bisa memakai instance ini untuk mengunduh.
+
+---
+
+## Linux: AppImage & .deb
+
+Dari halaman **Releases** (atau artifact build di tab Actions) tersedia untuk Linux x86_64:
+
+- `SunoDownloader-x86_64.AppImage` — portable, tanpa instalasi:
+  `chmod +x SunoDownloader-x86_64.AppImage && ./SunoDownloader-x86_64.AppImage`
+- `suno-downloader_<versi>_amd64.deb` — paket Debian/Ubuntu:
+  `sudo apt install ./suno-downloader_<versi>_amd64.deb`
+
+Keduanya satu file executable (ffmpeg sudah dibundel) dan memasang entri menu
+**Suno Downloader**; setelah jalan buka `http://127.0.0.1:8765`. Data tersimpan di
+`~/.local/share/sunodownloader/`.

@@ -37,7 +37,14 @@ jobs:
         shell: bash
         run: |
           mkdir -p ffmpeg-bin
-          curl -L -o /tmp/ffmpeg.tar.xz https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz
+          # Server unduhan kadang mengirim halaman HTML sesaat — retry + cek ukuran.
+          for attempt in 1 2 3; do
+            curl -fL --retry 3 --retry-delay 5 -A "Mozilla/5.0" -o /tmp/ffmpeg.tar.xz https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz
+            SIZE=$(stat -c%s /tmp/ffmpeg.tar.xz)
+            if [ "$SIZE" -gt 10000000 ]; then break; fi
+            echo "Unduhan ffmpeg belum lengkap ($SIZE bytes), coba lagi..."
+            sleep 10
+          done
           tar -xJf /tmp/ffmpeg.tar.xz -C ffmpeg-bin --strip-components=1 --wildcards '*/ffmpeg' '*/ffprobe'
           chmod +x ffmpeg-bin/*
 
@@ -74,7 +81,7 @@ jobs:
         if: runner.os != 'Windows'
         shell: bash
         run: |
-          PORT=8766 HOST=127.0.0.1 ./dist/${{ matrix.binary }} &
+          SUNO_NO_OPEN_BROWSER=1 PORT=8766 HOST=127.0.0.1 ./dist/${{ matrix.binary }} &
           sleep 5
           curl -fs http://127.0.0.1:8766/api/health
           pkill -f suno-downloader || true

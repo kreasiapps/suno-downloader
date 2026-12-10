@@ -160,3 +160,9 @@ Dari halaman **Releases** (atau artifact build di tab Actions) tersedia untuk Li
 Keduanya satu file executable (ffmpeg sudah dibundel) dan memasang entri menu
 **Suno Downloader**; setelah jalan buka `http://127.0.0.1:8765`. Data tersimpan di
 `~/.local/share/sunodownloader/`.
+
+Catatan: pada sebagian sistem Ubuntu/GNOME, AppImage gagal ter-mount karena FUSE
+(`fusermount: mount failed`) sehingga double-click tampak tidak terjadi apa-apa.
+Jalankan dari terminal dengan `./SunoDownloader-x86_64.AppImage --appimage-extract-and-run`,
+atau pasang `libfuse2t64` (`sudo apt install libfuse2t64`). Paket `.deb` tidak butuh FUSE:
+pasang dengan `sudo apt install ./suno-downloader_<versi>_amd64.deb` lalu luncurkan dari menu aplikasi.

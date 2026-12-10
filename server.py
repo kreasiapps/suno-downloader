@@ -15,6 +15,8 @@ from __future__ import annotations
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
 import threading
 import time
@@ -856,6 +858,24 @@ class Handler(BaseHTTPRequestHandler):
         )
 
 
+def _open_browser(url):
+    """Buka halaman aplikasi di browser default (launch dari aplikasi desktop)."""
+    try:
+        if sys.platform.startswith("win"):
+            os.startfile(url)  # noqa: S606 - URL lokal aplikasi sendiri
+            return
+        opener = "open" if sys.platform == "darwin" else "xdg-open"
+        if shutil.which(opener):
+            subprocess.Popen(
+                [opener, url],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                start_new_session=True,
+            )
+    except Exception:
+        pass
+
+
 def main():
     ensure_dirs()
     tools = converter.tools_available()
@@ -866,8 +886,18 @@ def main():
             "(Ubuntu/Debian: sudo apt install ffmpeg).",
             file=sys.stderr,
         )
-    server = ThreadingHTTPServer((HOST, PORT), Handler)
+    try:
+        server = ThreadingHTTPServer((HOST, PORT), Handler)
+    except OSError:
+        print(f"Port {PORT} sudah dipakai — kemungkinan Suno Downloader "
+              f"sudah jalan di http://127.0.0.1:{PORT}")
+        if not os.environ.get("SUNO_NO_OPEN_BROWSER"):
+            _open_browser(f"http://127.0.0.1:{PORT}")
+        return
     server.daemon_threads = True
+    if not os.environ.get("SUNO_NO_OPEN_BROWSER"):
+        _display_host = "127.0.0.1" if HOST in ("0.0.0.0", "::", "") else HOST
+        _open_browser(f"http://{_display_host}:{PORT}")
     print("=" * 62)
     print("  Suno Downloader berjalan")
     print(f"  Buka di browser:  http://{HOST}:{PORT}")

@@ -1,5 +1,7 @@
 # Suno Downloader — Web App
 
+**Bahasa Indonesia** · [Русский](README.ru.md)
+
 Aplikasi web lokal untuk mengunduh lagu dari **Suno** dalam format:
 
 | Format | Encoder | Kualitas |
@@ -94,7 +96,8 @@ sunodownloader/
 ├── downloads/         # File hasil unduhan (+ .tmp untuk file sementara)
 ├── data/
 │   └── history.db     # Database riwayat SQLite (otomatis dibuat)
-└── README.md
+├── README.md          # Dokumentasi (Bahasa Indonesia)
+└── README.ru.md       # Dokumentasi (Bahasa Rusia)
 ```
 
 ### API lokal (ringkas)

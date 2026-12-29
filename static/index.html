@@ -23,6 +23,10 @@
   }
   .wrap{max-width:980px;margin:0 auto;padding:28px 18px 70px}
   header{text-align:center;margin:14px 0 26px}
+  .lang-switch{display:flex;justify-content:flex-end;gap:4px;margin-bottom:6px}
+  .lang-switch button{background:transparent;border:1px solid transparent;border-radius:8px;color:var(--muted);
+    padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer}
+  .lang-switch button.active{border-color:var(--border);background:var(--panel);color:var(--text)}
   header h1{
     margin:0;font-size:34px;letter-spacing:.2px;
     background:linear-gradient(90deg,var(--accent1),var(--accent2));
@@ -213,8 +217,12 @@
 <body>
 <div class="wrap">
   <header>
+    <div class="lang-switch" id="langSwitch" role="group" aria-label="Bahasa / Язык">
+      <button type="button" data-lang="id" lang="id">Indonesia</button>
+      <button type="button" data-lang="ru" lang="ru">Русский</button>
+    </div>
     <h1>Suno Downloader</h1>
-    <p>Unduh lagu Suno dalam format
+    <p><span data-i18n>Unduh lagu Suno dalam format</span>
       <span class="pill">MP3 · 320 kbps</span>
       <span class="pill">M4A · AAC 256 kbps</span>
       <span class="pill">WAV · PCM lossless</span>
@@ -226,65 +234,65 @@
   <!-- ===== Form unduhan ===== -->
   <section class="card">
     <div class="segment" id="modeSegment">
-      <button type="button" data-mode="public" class="active">Tanpa Cookie
+      <button type="button" data-mode="public" class="active" data-i18n>Tanpa Cookie
         <small>Metadata publik · audio butuh cookie</small></button>
-      <button type="button" data-mode="cookie">Dengan Cookie Suno
+      <button type="button" data-mode="cookie" data-i18n>Dengan Cookie Suno
         <small>Unduh audio asli (tergantung izin akun Suno)</small></button>
     </div>
 
     <div id="cookiePanel" class="hidden">
-      <button type="button" class="big-btn" id="detectBtn" style="margin-top:14px">Deteksi Otomatis dari Browser</button>
-      <p class="hint" id="detectStatus" style="margin-top:8px">Server mencoba membaca cookie <code>__client</code> dari profil Firefox / Chrome / Chromium / Brave / Edge di komputer ini, lalu memvalidasinya ke Suno. Nilai cookie tetap di server — tidak pernah ditampilkan di halaman.</p>
+      <button type="button" class="big-btn" id="detectBtn" style="margin-top:14px" data-i18n>Deteksi Otomatis dari Browser</button>
+      <p class="hint" id="detectStatus" style="margin-top:8px" data-i18n>Server mencoba membaca cookie <code>__client</code> dari profil Firefox / Chrome / Chromium / Brave / Edge di komputer ini, lalu memvalidasinya ke Suno. Nilai cookie tetap di server — tidak pernah ditampilkan di halaman.</p>
       <div style="display:flex;align-items:center;gap:12px;margin:16px 0 2px;color:var(--muted);font-size:12px">
-        <span style="flex:1;border-top:1px solid var(--border)"></span>ATAU TEMPEL MANUAL<span style="flex:1;border-top:1px solid var(--border)"></span>
+        <span style="flex:1;border-top:1px solid var(--border)"></span><span data-i18n>ATAU TEMPEL MANUAL</span><span style="flex:1;border-top:1px solid var(--border)"></span>
       </div>
-      <label class="field" for="cookieInput">Cookie Suno kamu (cukup nilai <code>__client</code>, atau tempel cookie lengkap)</label>
+      <label class="field" for="cookieInput" data-i18n>Cookie Suno kamu (cukup nilai <code>__client</code>, atau tempel cookie lengkap)</label>
       <div class="row">
-        <input type="password" id="cookieInput" placeholder="Tempel nilai __client di sini…" autocomplete="off" spellcheck="false" style="flex:1">
-        <button type="button" class="small-btn" id="toggleCookieVis">Lihat</button>
+        <input type="password" id="cookieInput" data-i18n-attr="placeholder" placeholder="Tempel nilai __client di sini…" autocomplete="off" spellcheck="false" style="flex:1">
+        <button type="button" class="small-btn" id="toggleCookieVis" data-i18n>Lihat</button>
       </div>
       <div class="checks" style="margin-top:10px">
-        <label><input type="checkbox" id="rememberCookie"> Ingat cookie di browser ini (localStorage)</label>
+        <label><input type="checkbox" id="rememberCookie"> <span data-i18n>Ingat cookie di browser ini (localStorage)</span></label>
       </div>
-      <p class="hint" style="margin-top:8px">Cookie hanya dipakai server lokal ini untuk mengambil lagumu, <b>tidak disimpan</b> di server. Jangan bagikan cookie ke siapa pun — itu akses ke akun Sunomu.</p>
+      <p class="hint" style="margin-top:8px" data-i18n>Cookie hanya dipakai server lokal ini untuk mengambil lagumu, <b>tidak disimpan</b> di server. Jangan bagikan cookie ke siapa pun — itu akses ke akun Sunomu.</p>
       <details>
-        <summary>Cara mengambil cookie __client</summary>
+        <summary data-i18n>Cara mengambil cookie __client</summary>
         <ol>
-          <li>Login di <b>suno.com</b> pada browser (Chrome/Edge/Firefox).</li>
-          <li>Tekan <b>F12</b> untuk membuka DevTools.</li>
-          <li>Buka tab <b>Application</b> (Chrome) / <b>Storage</b> (Firefox) → <b>Cookies</b> → <code>https://suno.com</code>.</li>
-          <li>Cari baris <code>__client</code>, salin kolom <b>Value</b>-nya.</li>
-          <li>Alternatif: tab <b>Network</b> → klik request apa saja ke <code>studio-api.prod.suno.com</code> → bagian <b>Headers → Cookie</b> → salin potongan <code>__client=…</code>.</li>
+          <li data-i18n>Login di <b>suno.com</b> pada browser (Chrome/Edge/Firefox).</li>
+          <li data-i18n>Tekan <b>F12</b> untuk membuka DevTools.</li>
+          <li data-i18n>Buka tab <b>Application</b> (Chrome) / <b>Storage</b> (Firefox) → <b>Cookies</b> → <code>https://suno.com</code>.</li>
+          <li data-i18n>Cari baris <code>__client</code>, salin kolom <b>Value</b>-nya.</li>
+          <li data-i18n>Alternatif: tab <b>Network</b> → klik request apa saja ke <code>studio-api.prod.suno.com</code> → bagian <b>Headers → Cookie</b> → salin potongan <code>__client=…</code>.</li>
         </ol>
       </details>
     </div>
 
-    <label class="field" for="linksInput">Link / ID lagu Suno <span class="count" id="linkCount"></span></label>
-    <textarea id="linksInput" placeholder="Tempel link di sini, satu link per baris. Contoh:&#10;https://suno.com/song/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx&#10;https://app.suno.ai/song/…&#10;Boleh juga UUID lagunya saja.&#10;Link pendek suno.com/s/… otomatis diubah ke link lagu aslinya." spellcheck="false"></textarea>
-    <p class="hint" id="previewHint">Pratinjau judul, cover, dan lirik akan muncul di bawah setelah link terdeteksi.</p>
+    <label class="field" for="linksInput"><span data-i18n>Link / ID lagu Suno</span> <span class="count" id="linkCount"></span></label>
+    <textarea id="linksInput" data-i18n-attr="placeholder" placeholder="Tempel link di sini, satu link per baris. Contoh:&#10;https://suno.com/song/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx&#10;https://app.suno.ai/song/…&#10;Boleh juga UUID lagunya saja.&#10;Link pendek suno.com/s/… otomatis diubah ke link lagu aslinya." spellcheck="false"></textarea>
+    <p class="hint" id="previewHint" data-i18n>Pratinjau judul, cover, dan lirik akan muncul di bawah setelah link terdeteksi.</p>
     <div id="previews"></div>
 
-    <label class="field" for="formatSelect">Format audio</label>
-    <select id="formatSelect" class="format-select" aria-label="Format audio">
-      <option value="mp3" selected>MP3 — 320 kbps (paling kompatibel)</option>
-      <option value="m4a">M4A — AAC 256 kbps (ukuran lebih kecil)</option>
-      <option value="wav">WAV — PCM lossless (ukuran besar, kualitas studio)</option>
+    <label class="field" for="formatSelect" data-i18n>Format audio</label>
+    <select id="formatSelect" class="format-select" data-i18n-attr="aria-label" aria-label="Format audio">
+      <option value="mp3" selected data-i18n>MP3 — 320 kbps (paling kompatibel)</option>
+      <option value="m4a" data-i18n>M4A — AAC 256 kbps (ukuran lebih kecil)</option>
+      <option value="wav" data-i18n>WAV — PCM lossless (ukuran besar, kualitas studio)</option>
     </select>
-    <p class="hint" id="formatHint" style="margin-top:6px">MP3 320 kbps — pilihan terbaik untuk dibagikan &amp; diputar di mana saja.</p>
+    <p class="hint" id="formatHint" style="margin-top:6px" data-i18n>MP3 320 kbps — pilihan terbaik untuk dibagikan &amp; diputar di mana saja.</p>
 
     <div class="checks" style="margin-top:16px">
-      <label><input type="checkbox" id="embedMetadata" checked> Tempel metadata &amp; cover art ke file</label>
-      <label><input type="checkbox" id="embedLyrics" checked> Tempel lirik ke file</label>
+      <label><input type="checkbox" id="embedMetadata" checked> <span data-i18n>Tempel metadata &amp; cover art ke file</span></label>
+      <label><input type="checkbox" id="embedLyrics" checked> <span data-i18n>Tempel lirik ke file</span></label>
     </div>
 
-    <button class="big-btn" id="startBtn">Mulai Unduh</button>
+    <button class="big-btn" id="startBtn" data-i18n>Mulai Unduh</button>
   </section>
 
   <!-- ===== Progres ===== -->
   <section class="card hidden" id="jobsCard">
     <div class="section-head">
-      <h2>Progres Unduhan</h2>
-      <button class="small-btn primary hidden" id="zipBtn" type="button">Unduh Semua (.zip)</button>
+      <h2 data-i18n>Progres Unduhan</h2>
+      <button class="small-btn primary hidden" id="zipBtn" type="button" data-i18n>Unduh Semua (.zip)</button>
     </div>
     <div id="jobsList"></div>
   </section>
@@ -292,13 +300,13 @@
   <!-- ===== Riwayat ===== -->
   <section class="card">
     <div class="section-head">
-      <h2>Riwayat Unduhan</h2>
-      <button class="small-btn danger" id="clearHistoryBtn" type="button">Bersihkan Riwayat</button>
+      <h2 data-i18n>Riwayat Unduhan</h2>
+      <button class="small-btn danger" id="clearHistoryBtn" type="button" data-i18n>Bersihkan Riwayat</button>
     </div>
-    <div id="historyList"><div class="empty">Memuat riwayat…</div></div>
+    <div id="historyList"><div class="empty" data-i18n>Memuat riwayat…</div></div>
   </section>
 
-  <footer>
+  <footer data-i18n>
     File hasil unduhan tersimpan di folder <code>downloads/</code> proyek ini.<br>
     Gunakan hanya untuk lagu milikmu sendiri atau yang kamu izinkan untuk diunduh, dan patuhi Ketentuan Layanan Suno.<br>
     By Budijoi
@@ -318,8 +326,252 @@ const API_BASE = (window.location.protocol === "file:") ? "http://127.0.0.1:8765
 const apiUrl = (path) => API_BASE + path;
 const apiFetch = (path, options) => fetch(API_BASE + path, options);
 
+/* ---------- Bahasa (i18n) ----------
+   Kunci = teks asli Bahasa Indonesia, jadi teks yang belum diterjemahkan tetap
+   tampil dalam Bahasa Indonesia. Menambah bahasa: tambahkan kamus di I18N dan
+   tombolnya di #langSwitch. {nama} = variabel. */
+const I18N = {
+  ru: {
+    dict: {
+      // Halaman
+      "Unduh lagu Suno dalam format": "Скачивайте песни из Suno в формате",
+      "Tanpa Cookie <small>Metadata publik · audio butuh cookie</small>": "Без cookie <small>Публичные метаданные · для аудио нужны cookie</small>",
+      "Dengan Cookie Suno <small>Unduh audio asli (tergantung izin akun Suno)</small>": "С cookie Suno <small>Скачивание оригинального аудио (зависит от прав аккаунта Suno)</small>",
+      "Deteksi Otomatis dari Browser": "Найти автоматически в браузере",
+      "Server mencoba membaca cookie <code>__client</code> dari profil Firefox / Chrome / Chromium / Brave / Edge di komputer ini, lalu memvalidasinya ke Suno. Nilai cookie tetap di server — tidak pernah ditampilkan di halaman.": "Сервер попробует прочитать cookie <code>__client</code> из профиля Firefox / Chrome / Chromium / Brave / Edge на этом компьютере и проверит его в Suno. Значение cookie остаётся на сервере и никогда не показывается на странице.",
+      "ATAU TEMPEL MANUAL": "ИЛИ ВСТАВЬТЕ ВРУЧНУЮ",
+      "Cookie Suno kamu (cukup nilai <code>__client</code>, atau tempel cookie lengkap)": "Ваш cookie Suno (достаточно значения <code>__client</code>, можно вставить и всю строку cookie)",
+      "Tempel nilai __client di sini…": "Вставьте значение __client…",
+      "Lihat": "Показать",
+      "Sembunyikan": "Скрыть",
+      "Ingat cookie di browser ini (localStorage)": "Запомнить cookie в этом браузере (localStorage)",
+      "Cookie hanya dipakai server lokal ini untuk mengambil lagumu, <b>tidak disimpan</b> di server. Jangan bagikan cookie ke siapa pun — itu akses ke akun Sunomu.": "Cookie нужен только этому локальному серверу, чтобы получить ваши песни, и <b>не сохраняется</b> на нём. Никому не передавайте cookie: это доступ к вашему аккаунту Suno.",
+      "Cara mengambil cookie __client": "Как получить cookie __client",
+      "Login di <b>suno.com</b> pada browser (Chrome/Edge/Firefox).": "Войдите на <b>suno.com</b> в браузере (Chrome/Edge/Firefox).",
+      "Tekan <b>F12</b> untuk membuka DevTools.": "Нажмите <b>F12</b>, чтобы открыть DevTools.",
+      "Buka tab <b>Application</b> (Chrome) / <b>Storage</b> (Firefox) → <b>Cookies</b> → <code>https://suno.com</code>.": "Откройте вкладку <b>Application</b> (Chrome) / <b>Storage</b> (Firefox) → <b>Cookies</b> → <code>https://suno.com</code>.",
+      "Cari baris <code>__client</code>, salin kolom <b>Value</b>-nya.": "Найдите строку <code>__client</code> и скопируйте значение из столбца <b>Value</b>.",
+      "Alternatif: tab <b>Network</b> → klik request apa saja ke <code>studio-api.prod.suno.com</code> → bagian <b>Headers → Cookie</b> → salin potongan <code>__client=…</code>.": "Другой способ: вкладка <b>Network</b> → любой запрос к <code>studio-api.prod.suno.com</code> → раздел <b>Headers → Cookie</b> → скопируйте фрагмент <code>__client=…</code>.",
+      "Link / ID lagu Suno": "Ссылка / ID песни Suno",
+      "Tempel link di sini, satu link per baris. Contoh:\nhttps://suno.com/song/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx\nhttps://app.suno.ai/song/…\nBoleh juga UUID lagunya saja.\nLink pendek suno.com/s/… otomatis diubah ke link lagu aslinya.": "Вставьте ссылки, по одной на строку. Например:\nhttps://suno.com/song/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx\nhttps://app.suno.ai/song/…\nМожно указать только UUID песни.\nКороткие ссылки suno.com/s/… преобразуются автоматически.",
+      "Pratinjau judul, cover, dan lirik akan muncul di bawah setelah link terdeteksi.": "Когда ссылка распознается, ниже появится предпросмотр песни.",
+      "Format audio": "Формат аудио",
+      "MP3 — 320 kbps (paling kompatibel)": "MP3 — 320 кбит/с (самый совместимый)",
+      "M4A — AAC 256 kbps (ukuran lebih kecil)": "M4A — AAC 256 кбит/с (меньше размер)",
+      "WAV — PCM lossless (ukuran besar, kualitas studio)": "WAV — PCM без сжатия (большой размер)",
+      "MP3 320 kbps — pilihan terbaik untuk dibagikan &amp; diputar di mana saja.": "MP3 320 кбит/с — лучший выбор, чтобы делиться и слушать где угодно.",
+      "M4A (AAC) 256 kbps — kualitas hampir sama dengan MP3 320k, tapi ukuran file lebih kecil.": "M4A (AAC) 256 кбит/с — качество почти как у MP3 320, но файл меньше.",
+      "WAV PCM lossless — kualitas terbaik tanpa kompresi, ukuran file paling besar.": "WAV PCM — без сжатия, самый большой размер файла.",
+      "Tempel metadata &amp; cover art ke file": "Встроить метаданные и обложку в файл",
+      "Tempel lirik ke file": "Встроить текст песни в файл",
+      "Mulai Unduh": "Скачать",
+      "Menyiapkan antrean…": "Готовим очередь…",
+      "Progres Unduhan": "Ход загрузки",
+      "Unduh Semua (.zip)": "Скачать всё (.zip)",
+      "Riwayat Unduhan": "История загрузок",
+      "Bersihkan Riwayat": "Очистить историю",
+      "Memuat riwayat…": "Загружаем историю…",
+      "File hasil unduhan tersimpan di folder <code>downloads/</code> proyek ini.<br> Gunakan hanya untuk lagu milikmu sendiri atau yang kamu izinkan untuk diunduh, dan patuhi Ketentuan Layanan Suno.<br> By Budijoi": "Скачанные файлы лежат в папке <code>downloads/</code> этого проекта.<br> Скачивайте только свои песни или те, на которые у вас есть разрешение, и соблюдайте условия использования Suno.<br> By Budijoi",
+
+      // Pesan dinamis di halaman
+      "Putar audio": "Воспроизвести",
+      "Jeda audio": "Пауза",
+      "Geser posisi audio": "Перемотка",
+      "B": "Б", "KB": "КБ", "MB": "МБ",
+      "Mendeteksi cookie Suno dari browser di komputer ini…": "Ищем cookie Suno в браузерах на этом компьютере…",
+      "<b>Cookie valid terdeteksi dari {browser}</b> (pukul {time}).": "<b>Найден действующий cookie: {browser}</b> ({time}).",
+      "Tinggal tempel link & unduh — atau isi manual di bawah untuk menggantinya.": "Осталось вставить ссылку и скачать. Чтобы заменить cookie, введите его вручную ниже.",
+      "Cookie Suno terdeteksi otomatis dari {browser}.": "Cookie Suno найден автоматически: {browser}.",
+      "Tidak ditemukan.": "Не найдено.",
+      "Gagal menghubungi server lokal. Pastikan server jalan (python3 server.py), lalu coba lagi.": "Не удалось связаться с локальным сервером. Убедитесь, что он запущен (python3 server.py), и попробуйте снова.",
+      "Memuat info…": "Загружаем данные…",
+      "link pendek Suno…": "короткая ссылка Suno…",
+      "Gagal memuat": "Не удалось загрузить",
+      "Error": "Ошибка",
+      "Siap Unduh": "Можно скачать",
+      "Tak Bisa Diunduh": "Нельзя скачать",
+      "Perlu Cookie": "Нужен cookie",
+      "Audio Terkunci": "Аудио закрыто",
+      "Siap": "Готово",
+      "Instrumental": "Инструментал",
+      "+ {n} lagu lagi": "+ ещё песен: {n}",
+      "Pratinjau dibatasi 20 lagu pertama": "Предпросмотр только для первых 20 песен",
+      "({n} link terdeteksi)": "(найдено ссылок: {n})",
+      "Tempel dulu minimal satu link/ID lagu Suno yang valid.": "Вставьте хотя бы одну правильную ссылку или ID песни Suno.",
+      "Klik 'Deteksi Otomatis dari Browser' dulu, atau tempel cookie __client manual.": "Сначала нажмите «Найти автоматически в браузере» или вставьте cookie __client вручную.",
+      "{n} lagu masuk antrean unduhan.": "Добавлено в очередь: {n}.",
+      "{n} link gagal diubah": "не удалось преобразовать ссылок: {n}",
+      "Artist tidak diketahui": "Исполнитель неизвестен",
+      "Tanpa Judul": "Без названия",
+      "Memproses…": "Обработка…",
+      "Terjadi kesalahan.": "Произошла ошибка.",
+      "Unduh": "Скачать",
+      "Lirik .txt": "Текст .txt",
+      "Lirik": "Текст",
+      "Hapus": "Удалить",
+      "Selesai: {done} berhasil, {failed} gagal.": "Готово. Успешно: {done}, с ошибкой: {failed}.",
+      "Selesai: {done} lagu berhasil diunduh.": "Готово. Скачано песен: {done}.",
+      "Lirik tidak tersedia.": "Текст песни недоступен.",
+      "File .zip mulai diunduh.": "Загрузка .zip началась.",
+      "Audio tidak bisa diputar di browser ini.": "Этот браузер не может воспроизвести аудио.",
+      "Belum ada unduhan. Lagu yang berhasil diunduh akan muncul di sini.": "Загрузок пока нет. Скачанные песни появятся здесь.",
+      "File sudah tidak ada di folder downloads/": "Файла больше нет в папке downloads/",
+      "Gagal memuat riwayat.": "Не удалось загрузить историю.",
+      "Hapus item ini dari riwayat beserta file-nya?": "Удалить эту запись из истории вместе с файлом?",
+      "Gagal menghapus.": "Не удалось удалить.",
+      "Item riwayat dihapus.": "Запись удалена из истории.",
+      "Bersihkan seluruh riwayat? File audio di folder downloads/ TIDAK ikut terhapus.": "Очистить всю историю? Аудиофайлы в папке downloads/ НЕ удалятся.",
+      "Riwayat dibersihkan.": "История очищена.",
+      "Gagal membersihkan riwayat.": "Не удалось очистить историю.",
+      "ffmpeg/ffprobe tidak ditemukan di server. Install dulu, contoh di Ubuntu/Debian: sudo apt install ffmpeg — lalu restart aplikasi.": "На сервере не найдены ffmpeg/ffprobe. Установите их (в Ubuntu/Debian: sudo apt install ffmpeg) и перезапустите приложение.",
+      "Kamu membuka halaman ini langsung dari file. Agar unduhan berfungsi, jalankan server lokalnya dulu dengan: python3 server.py — halaman ini lalu otomatis terhubung ke http://127.0.0.1:8765. Atau setelah server jalan, buka http://127.0.0.1:8765 di browser.": "Вы открыли страницу прямо из файла. Чтобы скачивание работало, запустите локальный сервер: python3 server.py. Страница сама подключится к http://127.0.0.1:8765. Либо откройте этот адрес в браузере после запуска сервера.",
+
+      // Pesan dari server: tahap job
+      "Menunggu antrean…": "Ожидание в очереди…",
+      "Gagal": "Ошибка",
+      "Selesai": "Готово",
+      "Suno sedang menyiapkan file unduhan…": "Suno готовит файл…",
+      "Mengubah link pendek Suno…": "Преобразуем короткую ссылку Suno…",
+      "Mengambil info lagu dari Suno…": "Получаем данные о песне из Suno…",
+      "Mengunduh audio dari Suno…": "Скачиваем аудио из Suno…",
+      "Dekripsi stream audio Suno…": "Расшифровываем аудиопоток Suno…",
+
+      // Pesan dari server: error
+      "Audio lagu ini terkunci untuk akses publik. Aktifkan mode Cookie Suno untuk mengunduhnya.": "Аудио этой песни закрыто для публичного доступа. Чтобы скачать его, включите режим с cookie Suno.",
+      "Link/ID tidak valid. Tempel URL lagu Suno (https://suno.com/song/…), link pendek (https://suno.com/s/…), atau UUID lagunya.": "Неверная ссылка или ID. Вставьте URL песни Suno (https://suno.com/song/…), короткую ссылку (https://suno.com/s/…) или UUID песни.",
+      "File audio dari Suno tidak dapat dibaca setelah diunduh/didekripsi. Coba lagi sebentar lagi.": "Не удалось прочитать аудиофайл Suno после скачивания или расшифровки. Попробуйте чуть позже.",
+      "Hasil konversi tidak valid terbaca ffprobe.": "ffprobe не смог прочитать результат конвертации.",
+      "Belum ada file selesai yang bisa di-zip.": "Пока нет готовых файлов для архива.",
+      "Cookie otomatis belum terdeteksi. Klik 'Deteksi Otomatis dari Browser' dulu atau tempel cookie manual.": "Cookie ещё не найден автоматически. Сначала нажмите «Найти автоматически в браузере» или вставьте cookie вручную.",
+      "File tidak ditemukan.": "Файл не найден.",
+      "File statis tidak ditemukan.": "Статический файл не найден.",
+      "Job tidak ditemukan.": "Задача не найдена.",
+      "Lagu ini tidak memiliki lirik.": "У этой песни нет текста.",
+      "Akses ditolak.": "Доступ запрещён.",
+      "Endpoint tidak ditemukan.": "Адрес API не найден.",
+      "Link/ID lagu Suno tidak valid.": "Неверная ссылка или ID песни Suno.",
+      "Format harus mp3, m4a, atau wav.": "Формат должен быть mp3, m4a или wav.",
+      "ffmpeg tidak ditemukan di sistem. Pasang ffmpeg dulu.": "ffmpeg не найден в системе. Сначала установите ffmpeg.",
+      "URL/ID lagu wajib diisi.": "Укажите URL или ID песни.",
+      "Tidak ada link/ID Suno yang valid. Tempel satu link per baris, contoh: https://suno.com/song/…": "Нет правильных ссылок или ID Suno. Вставьте по одной ссылке на строку, например: https://suno.com/song/…",
+      "Tidak ada job yang dipilih.": "Не выбрано ни одной задачи.",
+      "Cookie harus berisi __client. Salin ulang dari DevTools browser (lihat petunjuk di halaman).": "В cookie должен быть __client. Скопируйте его заново из DevTools браузера (см. подсказку на странице).",
+      "Cookie Suno tidak valid atau sudah kedaluwarsa. Ambil ulang cookie __client dari browser.": "Cookie Suno недействителен или истёк. Скопируйте __client из браузера заново.",
+      "Cookie Suno tidak valid atau sudah kedaluwarsa. Pastikan kamu sudah login di suno.com, lalu salin ulang __client.": "Cookie Suno недействителен или истёк. Убедитесь, что вы вошли на suno.com, и скопируйте __client заново.",
+      "Gagal membuat token sesi Suno dari cookie. Coba salin ulang cookie __client dari browser.": "Не удалось создать токен сессии Suno из cookie. Скопируйте __client из браузера заново.",
+      "Gagal membuat token sesi Suno dari cookie (respons kosong).": "Не удалось создать токен сессии Suno из cookie (пустой ответ).",
+      "Sesi Suno ditolak server. Cookie kemungkinan kedaluwarsa — salin ulang __client dari browser.": "Сервер отклонил сессию Suno. Вероятно, cookie истёк: скопируйте __client из браузера заново.",
+      "Lagu tidak ditemukan atau bersifat pribadi. Jika ini lagumu, aktifkan mode Cookie.": "Песня не найдена или она приватная. Если это ваша песня, включите режим с cookie.",
+      "Kamu tidak punya izin mengunduh lagu ini di Studio. Suno hanya mengizinkan unduhan audio untuk lagu milikmu sendiri.": "У вас нет прав на скачивание этой песни в Studio. Suno разрешает скачивать аудио только своих песен.",
+      "Sesi Suno ditolak endpoint unduhan. Cookie kemungkinan kedaluwarsa — deteksi ulang atau salin ulang __client.": "Suno отклонил сессию при скачивании. Вероятно, cookie истёк: запустите поиск ещё раз или скопируйте __client заново.",
+      "Suno terlalu lama menyiapkan file unduhan. Coba lagi sebentar lagi.": "Suno слишком долго готовит файл. Попробуйте чуть позже.",
+      "Suno tidak kunjung menyiapkan file unduhan. Coba lagi sebentar lagi.": "Suno так и не подготовил файл. Попробуйте чуть позже.",
+      "Sesi Suno ditolak (cookie kedaluwarsa?).": "Сессия Suno отклонена (cookie истёк?).",
+      "Endpoint unduhan menolak akses (403).": "Suno отказал в скачивании (403).",
+      "Status unduhan tidak dikenal dari Suno.": "Suno вернул неизвестный статус загрузки.",
+      "Respons server lisensi Suno tidak valid.": "Неверный ответ сервера лицензий Suno.",
+      "Respons lisensi Suno tidak lengkap (key/iv/glt kosong).": "Неполный ответ сервера лицензий Suno (нет key/iv/glt).",
+      "Dekripsi stream Suno butuh library Python 'cryptography' (atau node terpasang). Pasang: pip install cryptography": "Для расшифровки потока Suno нужна библиотека Python cryptography (или установленный node). Установите: pip install cryptography",
+      "Dekripsi stream Suno butuh library Python 'cryptography' atau openssl. Pasang: pip install cryptography (disarankan)": "Для расшифровки потока Suno нужна библиотека Python cryptography или openssl. Установите: pip install cryptography (рекомендуется)",
+      "Dekripsi kunci stream Suno gagal (node fallback).": "Не удалось расшифровать ключ потока Suno (через node).",
+      "IV stream Suno hasil dekripsi tidak valid.": "После расшифровки получен неверный IV потока Suno.",
+      "Kunci stream Suno hasil dekripsi berukuran tidak valid.": "После расшифровки получен ключ потока Suno неверного размера.",
+      "Dekripsi stream Suno via openssl gagal.": "Не удалось расшифровать поток Suno через openssl.",
+      "Kode link pendek Suno tidak ditemukan.": "Код короткой ссылки Suno не найден.",
+      "Link pendek Suno tidak mengarah ke lagu yang valid.": "Короткая ссылка Suno не ведёт на песню.",
+      "ffmpeg gagal tanpa pesan.": "ffmpeg завершился с ошибкой без сообщения.",
+      "ditolak Suno": "отказ Suno",
+    },
+    // Pesan server yang memuat nilai dinamis; $1, $2 = isi grup (ikut diterjemahkan bila dikenal).
+    patterns: [
+      [/^Mengonversi ke (\S+)…$/, "Конвертируем в $1…"],
+      [/^Lagu masih dalam proses pembuatan di Suno \(status: (.*)\)\. Coba lagi sebentar lagi\.$/, "Suno ещё создаёт эту песню (статус: $1). Попробуйте чуть позже."],
+      [/^Terjadi kesalahan tak terduga: ([^]*)$/, "Непредвиденная ошибка: $1"],
+      [/^Terjadi kesalahan server: ([^]*)$/, "Ошибка сервера: $1"],
+      [/^Cookie Suno tidak ditemukan di browser lokal \((.*)\)\. Login dulu ke suno\.com di browser itu, atau tempel cookie manual di bawah\.$/, "Cookie Suno не найден в браузерах на этом компьютере ($1). Сначала войдите на suno.com в одном из них или вставьте cookie вручную ниже."],
+      [/^Cookie ditemukan tapi tidak valid\/kedaluwarsa\. Login ulang di browser itu lalu deteksi lagi, atau tempel manual\. ([^]*)$/, "Cookie найден, но недействителен или истёк. Войдите в этом браузере заново и повторите поиск или вставьте cookie вручную. $1"],
+      [/^Suno menolak unduhan lagu ini: ([^]*)$/, "Suno отказал в скачивании этой песни: $1"],
+      [/^Suno menolak unduhan: ([^]*)$/, "Suno отказал в скачивании: $1"],
+      [/^Suno menolak pembuatan file (\S+) untuk lagu ini \(HTTP 403, biasanya fitur langganan\/Studio\)\.$/, "Suno отказался создать файл $1 для этой песни (HTTP 403, обычно нужна подписка/Studio)."],
+      [/^Endpoint unduhan Suno tidak merespons normal \(HTTP (\d+)\)\.$/, "Suno неправильно ответил на запрос скачивания (HTTP $1)."],
+      [/^Endpoint unduhan tidak merespons \(HTTP (\d+)\)\.$/, "Suno не отвечает на запрос скачивания (HTTP $1)."],
+      [/^Server lisensi Suno \(Mango\) menolak permintaan \(HTTP (\d+)\)\.$/, "Сервер лицензий Suno (Mango) отклонил запрос (HTTP $1)."],
+      [/^Gagal menghubungi server lisensi Suno: ([^]*)$/, "Не удалось связаться с сервером лицензий Suno: $1"],
+      [/^Link pendek Suno tidak valid atau sudah tidak berlaku \(HTTP (\d+)\)\.$/, "Короткая ссылка Suno неверна или больше не действует (HTTP $1)."],
+      [/^Gagal membuka link pendek Suno: ([^]*)$/, "Не удалось открыть короткую ссылку Suno: $1"],
+      [/^Gagal mengunduh audio dari Suno \(HTTP (\d+)\)\.$/, "Не удалось скачать аудио из Suno (HTTP $1)."],
+      [/^Gagal mengunduh audio dari Suno: ([^]*)$/, "Не удалось скачать аудио из Suno: $1"],
+      [/^Format tidak didukung: (.*)$/, "Формат не поддерживается: $1"],
+      [/^Konversi (\S+) gagal: ([^]*)$/, "Не удалось конвертировать в $1: $2"],
+      // Pesan deteksi cookie: "Firefox: <pesan>", bisa dua sekaligus.
+      [/^((?:Google Chrome|Chromium|Brave|Microsoft Edge|Firefox)): ([^]*?) (?=(?:Google Chrome|Chromium|Brave|Microsoft Edge|Firefox): )([^]*)$/, "$1: $2 $3"],
+      [/^((?:Google Chrome|Chromium|Brave|Microsoft Edge|Firefox)): ([^]*)$/, "$1: $2"],
+    ],
+  },
+};
+const LANG_KEY = "sunodl_lang";
+let lang = "id";
+try {
+  const savedLang = localStorage.getItem(LANG_KEY);
+  if (savedLang) lang = I18N[savedLang] ? savedLang : "id";
+  else if (I18N[navigator.language.slice(0, 2)]) lang = navigator.language.slice(0, 2);
+} catch (e) { /* localStorage diblokir: pakai default */ }
+
+// Terjemahkan teks antarmuka.
+function t(key, vars){
+  const dict = I18N[lang] ? I18N[lang].dict : {};
+  const text = Object.hasOwn(dict, key) ? dict[key] : key;
+  return text.replace(/\{(\w+)\}/g, (m, name) => (vars && name in vars) ? vars[name] : m);
+}
+// Terjemahkan pesan dari server (selalu Bahasa Indonesia). Pesan asing dibiarkan apa adanya.
+function tServer(msg){
+  msg = String(msg ?? "");
+  if (!I18N[lang]) return msg;
+  if (Object.hasOwn(I18N[lang].dict, msg)) return I18N[lang].dict[msg];
+  for (const [re, out] of I18N[lang].patterns){
+    const m = msg.match(re);
+    if (m) return out.replace(/\$(\d)/g, (_, i) => tServer(m[i]));
+  }
+  return msg;
+}
+// Isi elemen yang ikut diperbarui saat bahasa diganti.
+const i18nNodes = new Map();
+function setI18n(el, render){
+  i18nNodes.set(el, render);
+  el.innerHTML = render();
+}
+function applyLang(){
+  document.documentElement.lang = lang;
+  i18nNodes.forEach((render, el) => { el.innerHTML = render(); });
+  document.querySelectorAll("[data-i18n-attr]").forEach((el) => {
+    const attr = el.dataset.i18nAttr;
+    el.dataset.i18nKey ??= el.getAttribute(attr);
+    el.setAttribute(attr, t(el.dataset.i18nKey));
+  });
+  document.querySelectorAll("#langSwitch button").forEach((b) => {
+    b.classList.toggle("active", b.dataset.lang === lang);
+    b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
+  });
+}
+document.querySelectorAll("[data-i18n]").forEach((el) => {
+  const key = el.innerHTML.trim().replace(/\s+/g, " ");
+  setI18n(el, () => t(key));
+});
+applyLang();
+$("#langSwitch").addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-lang]");
+  if (!btn || btn.dataset.lang === lang) return;
+  lang = btn.dataset.lang;
+  try { localStorage.setItem(LANG_KEY, lang); } catch (err) { /* abaikan */ }
+  applyLang();
+  refreshPreviews();
+  if (lastJobs.length) renderJobs(lastJobs);
+  loadHistory();
+});
+
 let mode = "public";
 let currentBatchIds = [];
+let lastJobs = []; // jobs terakhir dari server, untuk render ulang saat bahasa diganti
 let pollTimer = null;
 const previewCache = new Map(); // key: id|mode -> {status, clip, error}
 
@@ -336,9 +588,9 @@ function formatDuration(sec){
 }
 function formatSize(bytes){
   if (bytes == null) return "";
-  if (bytes < 1024) return bytes + " B";
-  if (bytes < 1024*1024) return (bytes/1024).toFixed(1) + " KB";
-  return (bytes/1024/1024).toFixed(1) + " MB";
+  if (bytes < 1024) return bytes + " " + t("B");
+  if (bytes < 1024*1024) return (bytes/1024).toFixed(1) + " " + t("KB");
+  return (bytes/1024/1024).toFixed(1) + " " + t("MB");
 }
 function parseIds(text){
   // Token bisa UUID lagu atau link pendek suno.com/s/{code} (dinormalisasi).
@@ -375,28 +627,29 @@ function cookiePayload(){
   if (detectedCookie) return {useDetectedCookie: true};
   return {cookie: ""};
 }
-function setDetectStatus(html, kind){
+function setDetectStatus(render, kind){
   const el = $("#detectStatus");
   if (!el) return;
-  el.innerHTML = html;
+  setI18n(el, render);
   el.style.color = kind === "error" ? "var(--err)" : (kind === "ok" ? "var(--ok)" : "");
 }
 function selectedFormat(){
   return $("#formatSelect").value;
 }
 const FORMAT_HINTS = {
-  mp3: "MP3 320 kbps — pilihan terbaik untuk dibagikan & diputar di mana saja.",
+  mp3: "MP3 320 kbps — pilihan terbaik untuk dibagikan &amp; diputar di mana saja.",
   m4a: "M4A (AAC) 256 kbps — kualitas hampir sama dengan MP3 320k, tapi ukuran file lebih kecil.",
   wav: "WAV PCM lossless — kualitas terbaik tanpa kompresi, ukuran file paling besar.",
 };
 $("#formatSelect").addEventListener("change", (e) => {
-  $("#formatHint").textContent = FORMAT_HINTS[e.target.value] || "";
+  const hint = FORMAT_HINTS[e.target.value] || "";
+  setI18n($("#formatHint"), () => t(hint));
 });
 const MUSIC_SVG = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>';
 const ICON_PLAY = '<svg class="cp-icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
 const ICON_PAUSE = '<svg class="cp-icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>';
 function playerHtml(src, durationSec){
-  return `<div class="custom-player"><button type="button" class="cp-play" data-action="player-toggle" aria-label="Putar audio">${ICON_PLAY}${ICON_PAUSE}</button><span class="cp-time cp-current">0:00</span><input type="range" class="cp-seek" min="0" max="1000" value="0" aria-label="Geser posisi audio"><span class="cp-time cp-duration">${durationSec ? formatDuration(durationSec) : "--:--"}</span><audio preload="metadata" src="${esc(src)}"></audio></div>`;
+  return `<div class="custom-player"><button type="button" class="cp-play" data-action="player-toggle" aria-label="${esc(t("Putar audio"))}">${ICON_PLAY}${ICON_PAUSE}</button><span class="cp-time cp-current">0:00</span><input type="range" class="cp-seek" min="0" max="1000" value="0" aria-label="${esc(t("Geser posisi audio"))}"><span class="cp-time cp-duration">${durationSec ? formatDuration(durationSec) : "--:--"}</span><audio preload="metadata" src="${esc(src)}"></audio></div>`;
 }
 function coverHtml(url, cls){
   if (url) return `<img class="${cls||""}" src="${esc(url)}" alt="" referrerpolicy="no-referrer">`;
@@ -435,7 +688,7 @@ $("#toggleCookieVis").addEventListener("click", () => {
   const input = $("#cookieInput");
   const show = input.type === "password";
   input.type = show ? "text" : "password";
-  $("#toggleCookieVis").textContent = show ? "Sembunyikan" : "Lihat";
+  setI18n($("#toggleCookieVis"), () => t(show ? "Sembunyikan" : "Lihat"));
 });
 $("#rememberCookie").addEventListener("change", (e) => {
   if (e.target.checked) {
@@ -452,26 +705,29 @@ $("#cookieInput").addEventListener("input", debounce(() => {
   refreshPreviews();
 }, 800));
 
+function detectedHtml(d){
+  return t("<b>Cookie valid terdeteksi dari {browser}</b> (pukul {time}).", {browser: esc(d.browser), time: esc(d.detectedAt)});
+}
 async function runDetect(){
   const btn = $("#detectBtn");
   if (btn) btn.disabled = true;
-  setDetectStatus('<span class="spin"></span>Mendeteksi cookie Suno dari browser di komputer ini…');
+  setDetectStatus(() => '<span class="spin"></span>' + t("Mendeteksi cookie Suno dari browser di komputer ini…"));
   try {
     const res = await apiFetch("/api/detect-cookie", {method: "POST"});
     const data = await res.json().catch(() => ({}));
     if (data.valid) {
       detectedCookie = {browser: data.browser, detectedAt: data.detectedAt};
-      setDetectStatus(`<b>Cookie valid terdeteksi dari ${esc(data.browser)}</b> (pukul ${esc(data.detectedAt)}). Tinggal tempel link & unduh — atau isi manual di bawah untuk menggantinya.`, "ok");
+      setDetectStatus(() => detectedHtml(data) + " " + t("Tinggal tempel link & unduh — atau isi manual di bawah untuk menggantinya."), "ok");
       previewCache.clear();
       refreshPreviews();
-      toast(`Cookie Suno terdeteksi otomatis dari ${data.browser}.`);
+      toast(t("Cookie Suno terdeteksi otomatis dari {browser}.", {browser: data.browser}));
     } else {
       detectedCookie = null;
-      setDetectStatus(esc(data.message || "Tidak ditemukan."), "error");
+      setDetectStatus(() => esc(tServer(data.message || "Tidak ditemukan.")), "error");
     }
   } catch (err) {
     detectedCookie = null;
-    setDetectStatus("Gagal menghubungi server lokal. Pastikan server jalan (python3 server.py), lalu coba lagi.", "error");
+    setDetectStatus(() => t("Gagal menghubungi server lokal. Pastikan server jalan (python3 server.py), lalu coba lagi."), "error");
   } finally {
     if (btn) btn.disabled = false;
   }
@@ -498,6 +754,10 @@ async function fetchPreview(id){
   }
   return entry;
 }
+// Judul lagu tidak diterjemahkan, kecuali pengganti judul kosong dari server.
+function songTitle(title){
+  return !title || title === "Tanpa Judul" ? t("Tanpa Judul") : title;
+}
 function renderPreviews(ids){
   const box = $("#previews");
   if (!ids.length) { box.innerHTML = ""; return; }
@@ -508,34 +768,34 @@ function renderPreviews(ids){
     const entry = previewCache.get(key);
     if (!entry || entry.status === "loading"){
       html += `<div class="chip"><div class="cover-ph"><span class="spin"></span></div>
-        <div class="meta"><div class="t">Memuat info…</div><div class="s">${esc(id.startsWith("http") ? "link pendek Suno…" : id.slice(0,8) + "…")}</div></div></div>`;
+        <div class="meta"><div class="t">${t("Memuat info…")}</div><div class="s">${esc(id.startsWith("http") ? t("link pendek Suno…") : id.slice(0,8) + "…")}</div></div></div>`;
     } else if (entry.status === "error"){
       html += `<div class="chip"><div class="cover-ph">!</div>
-        <div class="meta"><div class="t" style="color:var(--err)">Gagal memuat</div>
-        <div class="s" title="${esc(entry.error)}">${esc(entry.error)}</div></div>
-        <span class="badge err">Error</span></div>`;
+        <div class="meta"><div class="t" style="color:var(--err)">${t("Gagal memuat")}</div>
+        <div class="s" title="${esc(tServer(entry.error))}">${esc(tServer(entry.error))}</div></div>
+        <span class="badge err">${t("Error")}</span></div>`;
     } else {
       const c = entry.clip;
       const dur = formatDuration(c.duration);
       const locked = c.audio_locked;
       let badge;
-      if (c.downloadable === true) badge = '<span class="badge ok">Siap Unduh</span>';
-      else if (mode === "cookie" && c.downloadable === false) badge = `<span class="badge lock" title="${esc(c.download_reason || "")}">Tak Bisa Diunduh</span>`;
-      else if (locked) badge = `<span class="badge lock">${mode === "public" ? "Perlu Cookie" : "Audio Terkunci"}</span>`;
-      else badge = '<span class="badge ok">Siap</span>';
+      if (c.downloadable === true) badge = `<span class="badge ok">${t("Siap Unduh")}</span>`;
+      else if (mode === "cookie" && c.downloadable === false) badge = `<span class="badge lock" title="${esc(tServer(c.download_reason))}">${t("Tak Bisa Diunduh")}</span>`;
+      else if (locked) badge = `<span class="badge lock">${t(mode === "public" ? "Perlu Cookie" : "Audio Terkunci")}</span>`;
+      else badge = `<span class="badge ok">${t("Siap")}</span>`;
       html += `<div class="chip">${coverHtml(c.cover_url)}
-        <div class="meta"><div class="t" title="${esc(c.title)}">${esc(c.title)}</div>
-        <div class="s">${esc(c.artist || c.handle || "")}${dur ? " · " + dur : ""}${c.make_instrumental ? " · Instrumental" : ""}</div></div>
+        <div class="meta"><div class="t" title="${esc(songTitle(c.title))}">${esc(songTitle(c.title))}</div>
+        <div class="s">${esc(c.artist || c.handle || "")}${dur ? " · " + dur : ""}${c.make_instrumental ? " · " + t("Instrumental") : ""}</div></div>
         ${badge}
         </div>`;
     }
   }
-  if (ids.length > 20) html += `<div class="chip"><div class="meta"><div class="t">+ ${ids.length - 20} lagu lagi</div><div class="s">Pratinjau dibatasi 20 lagu pertama</div></div></div>`;
+  if (ids.length > 20) html += `<div class="chip"><div class="meta"><div class="t">${t("+ {n} lagu lagi", {n: ids.length - 20})}</div><div class="s">${t("Pratinjau dibatasi 20 lagu pertama")}</div></div></div>`;
   box.innerHTML = html;
 }
 const refreshPreviews = debounce(async () => {
   const ids = parseIds($("#linksInput").value);
-  $("#linkCount").textContent = ids.length ? `(${ids.length} link terdeteksi)` : "";
+  $("#linkCount").textContent = ids.length ? t("({n} link terdeteksi)", {n: ids.length}) : "";
   renderPreviews(ids);
   await Promise.all(ids.slice(0, 20).map(async (id) => {
     await fetchPreview(id);
@@ -549,15 +809,15 @@ $("#startBtn").addEventListener("click", async () => {
   const text = $("#linksInput").value;
   const ids = parseIds(text);
   if (!ids.length){
-    toast("Tempel dulu minimal satu link/ID lagu Suno yang valid.", true);
+    toast(t("Tempel dulu minimal satu link/ID lagu Suno yang valid."), true);
     return;
   }
   if (mode === "cookie" && !cookieValue() && !detectedCookie){
-    toast("Klik 'Deteksi Otomatis dari Browser' dulu, atau tempel cookie __client manual.", true);
+    toast(t("Klik 'Deteksi Otomatis dari Browser' dulu, atau tempel cookie __client manual."), true);
     return;
   }
   const btn = $("#startBtn");
-  btn.disabled = true; btn.textContent = "Menyiapkan antrean…";
+  btn.disabled = true; setI18n(btn, () => t("Menyiapkan antrean…"));
   try {
     const res = await apiFetch("/api/batch", {
       method: "POST",
@@ -574,21 +834,22 @@ $("#startBtn").addEventListener("click", async () => {
     $("#jobsCard").classList.remove("hidden");
     $("#jobsList").innerHTML = "";
     $("#zipBtn").classList.add("hidden");
-    const skipMsg = (data.skipped && data.skipped.length) ? ` · ${data.skipped.length} link gagal diubah` : "";
-    toast(`${data.count} lagu masuk antrean unduhan.${skipMsg}`, !!skipMsg);
+    const skipMsg = (data.skipped && data.skipped.length) ? " · " + t("{n} link gagal diubah", {n: data.skipped.length}) : "";
+    toast(t("{n} lagu masuk antrean unduhan.", {n: data.count}) + skipMsg, !!skipMsg);
     startPolling();
   } catch (err) {
-    toast(err.message, true);
+    toast(tServer(err.message), true);
   } finally {
-    btn.disabled = false; btn.textContent = "Mulai Unduh";
+    btn.disabled = false; setI18n(btn, () => t("Mulai Unduh"));
   }
 });
 
 /* ---------- Polling progres ---------- */
 function jobSignature(j){
-  return [j.status, j.progress, j.file_name || "", j.error || ""].join("|");
+  return [lang, j.status, j.progress, j.file_name || "", j.error || ""].join("|");
 }
 function renderJobs(jobs){
+  lastJobs = jobs;
   const list = $("#jobsList");
   const batch = jobs.filter(j => currentBatchIds.includes(j.job_id));
   // Urutkan sesuai antrean awal
@@ -604,22 +865,22 @@ function renderJobs(jobs){
     const active = !isDone && !isErr;
     const dur = formatDuration(j.duration);
     const subParts = [
-      j.artist || "Artist tidak diketahui",
+      j.artist || t("Artist tidak diketahui"),
       dur,
       j.file_size ? formatSize(j.file_size) : null,
     ].filter(Boolean).join(" · ");
     const html = `
       ${coverHtml(j.cover_url)}
       <div class="body">
-        <div class="t">${esc(j.title || (j.clip_id ? j.clip_id.slice(0,8) + "…" : "Memproses…"))}<span class="fmt-badge">${esc(j.format.toUpperCase())}</span></div>
-        <div class="s">${active ? '<span class="spin"></span>' : ""}${esc(j.step || "")}${subParts ? " — " + esc(subParts) : ""}</div>
+        <div class="t">${esc(j.title ? songTitle(j.title) : (j.clip_id ? j.clip_id.slice(0,8) + "…" : t("Memproses…")))}<span class="fmt-badge">${esc(j.format.toUpperCase())}</span></div>
+        <div class="s">${active ? '<span class="spin"></span>' : ""}${esc(tServer(j.step))}${subParts ? " — " + esc(subParts) : ""}</div>
         ${active ? `<div class="bar"><i style="width:${j.progress}%"></i></div>` : ""}
-        ${isErr ? `<div class="err">${esc(j.error || "Terjadi kesalahan.")}</div>` : ""}
+        ${isErr ? `<div class="err">${esc(tServer(j.error || "Terjadi kesalahan."))}</div>` : ""}
         ${isDone ? `${playerHtml(apiUrl(j.file_url), j.duration)}` : ""}
       </div>
       <div class="actions">
-        ${isDone ? `<a class="small-btn primary" href="${esc(apiUrl(j.file_url))}?download=1">Unduh</a>` : ""}
-        ${isDone && j.lyrics_available ? `<button type="button" class="small-btn" data-action="lyrics" data-job="${j.job_id}">Lirik .txt</button>` : ""}
+        ${isDone ? `<a class="small-btn primary" href="${esc(apiUrl(j.file_url))}?download=1">${t("Unduh")}</a>` : ""}
+        ${isDone && j.lyrics_available ? `<button type="button" class="small-btn" data-action="lyrics" data-job="${j.job_id}">${t("Lirik .txt")}</button>` : ""}
       </div>`;
     if (!node){
       node = document.createElement("div");
@@ -649,7 +910,7 @@ async function pollOnce(){
       loadHistory();
       const done = batch.filter(j => j.status === "done").length;
       const failed = batch.length - done;
-      toast(failed ? `Selesai: ${done} berhasil, ${failed} gagal.` : `Selesai: ${done} lagu berhasil diunduh.`, failed > 0);
+      toast(failed ? t("Selesai: {done} berhasil, {failed} gagal.", {done, failed}) : t("Selesai: {done} lagu berhasil diunduh.", {done}), failed > 0);
     }
     return allSettled;
   } catch (err) {
@@ -676,7 +937,7 @@ $("#jobsList").addEventListener("click", async (e) => {
     a.download = "lirik.txt";
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-  } catch (err) { toast(err.message, true); }
+  } catch (err) { toast(tServer(err.message), true); }
 });
 $("#zipBtn").addEventListener("click", async () => {
   const doneIds = currentBatchIds.filter(id => {
@@ -692,8 +953,8 @@ $("#zipBtn").addEventListener("click", async () => {
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(data.error || ("HTTP " + res.status));
     window.location.href = apiUrl(data.zip_url) + "?download=1";
-    toast("File .zip mulai diunduh.");
-  } catch (err) { toast(err.message, true); }
+    toast(t("File .zip mulai diunduh."));
+  } catch (err) { toast(tServer(err.message), true); }
 });
 
 /* ---------- Custom audio player ---------- */
@@ -717,7 +978,7 @@ function setPlayingUi(audio, playing){
   if (!player) return;
   player.classList.toggle("playing", playing);
   const btn = player.querySelector(".cp-play");
-  if (btn) btn.setAttribute("aria-label", playing ? "Jeda audio" : "Putar audio");
+  if (btn) btn.setAttribute("aria-label", t(playing ? "Jeda audio" : "Putar audio"));
 }
 document.addEventListener("click", (e) => {
   const btn = e.target.closest('[data-action="player-toggle"]');
@@ -727,7 +988,7 @@ document.addEventListener("click", (e) => {
   if (!audio) return;
   if (audio.paused) {
     document.querySelectorAll(".custom-player audio").forEach((a) => { if (a !== audio && !a.paused) a.pause(); });
-    audio.play().catch(() => toast("Audio tidak bisa diputar di browser ini.", true));
+    audio.play().catch(() => toast(t("Audio tidak bisa diputar di browser ini."), true));
   } else {
     audio.pause();
   }
@@ -774,7 +1035,7 @@ async function loadHistory(){
     const data = await res.json();
     const rows = data.history || [];
     if (!rows.length){
-      box.innerHTML = '<div class="empty">Belum ada unduhan. Lagu yang berhasil diunduh akan muncul di sini.</div>';
+      box.innerHTML = `<div class="empty">${t("Belum ada unduhan. Lagu yang berhasil diunduh akan muncul di sini.")}</div>`;
       return;
     }
     box.innerHTML = rows.map(r => `
@@ -782,31 +1043,31 @@ async function loadHistory(){
         <div class="hist-top">
           ${coverHtml(r.cover_url)}
           <div class="hist-text">
-            <div class="t">${esc(r.title || "Tanpa Judul")}<span class="fmt-badge">${esc((r.format||"").toUpperCase())}</span></div>
+            <div class="t">${esc(songTitle(r.title))}<span class="fmt-badge">${esc((r.format||"").toUpperCase())}</span></div>
             <div class="s">${esc(r.artist || "")}${r.duration ? " · " + formatDuration(r.duration) : ""} · ${formatSize(r.file_size)} · ${esc(r.created_at || "")}</div>
           </div>
         </div>
-        ${r.file_exists ? `${playerHtml(apiUrl(r.file_url), r.duration)}` : '<div class="s hist-missing" style="color:var(--warn)">File sudah tidak ada di folder downloads/</div>'}
+        ${r.file_exists ? `${playerHtml(apiUrl(r.file_url), r.duration)}` : `<div class="s hist-missing" style="color:var(--warn)">${t("File sudah tidak ada di folder downloads/")}</div>`}
         <div class="row hist-actions">
-          ${r.file_exists ? `<a class="small-btn primary" href="${esc(apiUrl(r.file_url))}?download=1">Unduh</a>` : ""}
-          ${r.lyrics ? `<button type="button" class="small-btn" data-action="history-lyrics" data-id="${r.id}">Lirik</button>` : ""}
-          <button type="button" class="small-btn danger" data-action="history-delete" data-id="${r.id}">Hapus</button>
+          ${r.file_exists ? `<a class="small-btn primary" href="${esc(apiUrl(r.file_url))}?download=1">${t("Unduh")}</a>` : ""}
+          ${r.lyrics ? `<button type="button" class="small-btn" data-action="history-lyrics" data-id="${r.id}">${t("Lirik")}</button>` : ""}
+          <button type="button" class="small-btn danger" data-action="history-delete" data-id="${r.id}">${t("Hapus")}</button>
         </div>
       </div>`).join("");
   } catch (err) {
-    box.innerHTML = '<div class="empty">Gagal memuat riwayat.</div>';
+    box.innerHTML = `<div class="empty">${t("Gagal memuat riwayat.")}</div>`;
   }
 }
 $("#historyList").addEventListener("click", async (e) => {
   const del = e.target.closest("[data-action='history-delete']");
   if (del){
-    if (!confirm("Hapus item ini dari riwayat beserta file-nya?")) return;
+    if (!confirm(t("Hapus item ini dari riwayat beserta file-nya?"))) return;
     try {
       const res = await apiFetch(`/api/history/${del.dataset.id}`, {method: "DELETE"});
       if (!res.ok) throw new Error("Gagal menghapus.");
       loadHistory();
-      toast("Item riwayat dihapus.");
-    } catch (err) { toast(err.message, true); }
+      toast(t("Item riwayat dihapus."));
+    } catch (err) { toast(tServer(err.message), true); }
     return;
   }
   const lyr = e.target.closest("[data-action='history-lyrics']");
@@ -824,16 +1085,16 @@ $("#historyList").addEventListener("click", async (e) => {
       a.download = "lirik.txt";
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-    } catch (err) { toast(err.message, true); }
+    } catch (err) { toast(tServer(err.message), true); }
   }
 });
 $("#clearHistoryBtn").addEventListener("click", async () => {
-  if (!confirm("Bersihkan seluruh riwayat? File audio di folder downloads/ TIDAK ikut terhapus.")) return;
+  if (!confirm(t("Bersihkan seluruh riwayat? File audio di folder downloads/ TIDAK ikut terhapus."))) return;
   try {
     await apiFetch("/api/history/clear", {method: "POST"});
     loadHistory();
-    toast("Riwayat dibersihkan.");
-  } catch (err) { toast("Gagal membersihkan riwayat.", true); }
+    toast(t("Riwayat dibersihkan."));
+  } catch (err) { toast(t("Gagal membersihkan riwayat."), true); }
 });
 
 /* ---------- Inisialisasi ---------- */
@@ -844,14 +1105,14 @@ $("#clearHistoryBtn").addEventListener("click", async () => {
     if (data.tools && (!data.tools.ffmpeg || !data.tools.ffprobe)){
       const b = $("#toolsBanner");
       b.style.display = "block";
-      b.textContent = "ffmpeg/ffprobe tidak ditemukan di server. Install dulu, contoh di Ubuntu/Debian: sudo apt install ffmpeg — lalu restart aplikasi.";
+      setI18n(b, () => t("ffmpeg/ffprobe tidak ditemukan di server. Install dulu, contoh di Ubuntu/Debian: sudo apt install ffmpeg — lalu restart aplikasi."));
     }
   } catch (e) {
     // Halaman dibuka langsung dari file, tapi server lokal belum jalan.
     if (window.location.protocol === "file:") {
       const b = $("#toolsBanner");
       b.style.display = "block";
-      b.textContent = "Kamu membuka halaman ini langsung dari file. Agar unduhan berfungsi, jalankan server lokalnya dulu dengan: python3 server.py \u2014 halaman ini lalu otomatis terhubung ke http://127.0.0.1:8765. Atau setelah server jalan, buka http://127.0.0.1:8765 di browser.";
+      setI18n(b, () => t("Kamu membuka halaman ini langsung dari file. Agar unduhan berfungsi, jalankan server lokalnya dulu dengan: python3 server.py \u2014 halaman ini lalu otomatis terhubung ke http://127.0.0.1:8765. Atau setelah server jalan, buka http://127.0.0.1:8765 di browser."));
     }
   }
   try {
@@ -859,7 +1120,7 @@ $("#clearHistoryBtn").addEventListener("click", async () => {
     const st = await stRes.json().catch(() => ({}));
     if (st.detected) {
       detectedCookie = {browser: st.browser, detectedAt: st.detectedAt};
-      setDetectStatus(`<b>Cookie valid terdeteksi dari ${esc(st.browser)}</b> (pukul ${esc(st.detectedAt)}).`, "ok");
+      setDetectStatus(() => detectedHtml(st), "ok");
     }
   } catch (e) { /* abaikan */ }
   const saved = localStorage.getItem("sunodl_cookie");

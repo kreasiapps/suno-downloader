@@ -12,6 +12,8 @@ Fitur: unduh tunggal & **batch** (banyak link sekaligus), **unduh semua sebagai 
 **metadata & lirik tertanam** (judul, artist, album, genre/tags, tanggal, cover art, lirik),
 pratinjau metadata sebelum unduh, pemutar audio langsung di halaman, dan **riwayat unduhan** (SQLite).
 
+Antarmuka tersedia dalam **Bahasa Indonesia** dan **Русский** (Rusia); ganti bahasa lewat tombol di kanan atas halaman.
+
 ---
 
 ## Menjalankan
